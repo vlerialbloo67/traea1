@@ -1,0 +1,320 @@
+\documentclass[12pt,a4paper]{article}
+
+% ------------------------------------------------
+% PAQUETES
+% ------------------------------------------------
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+
+\geometry{margin=2.5cm}
+
+\definecolor{codegray}{gray}{0.95}
+
+\lstset{
+ backgroundcolor=\color{codegray},
+ basicstyle=\ttfamily\small,
+ frame=single,
+ breaklines=true
+}
+
+\pagestyle{fancy}
+\fancyhead[L]{Guía Linux}
+\fancyhead[R]{Kevin Alvarez}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{Guía Maestra de Administración y Scripting en Linux}}
+\author{Kevin Alvarez}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Objetivo}
+
+Desarrollar un manual técnico como bitácora de aprendizaje sobre el uso de la terminal Linux,
+gestión de archivos y automatización mediante Bash Scripting.
+
+% ============================================================
+\section{Sección I: Comandos Básicos}
+
+\subsection{ls}
+
+\textbf{Descripción:} Lista archivos y directorios.
+
+\begin{lstlisting}
+ls
+ls -la
+\end{lstlisting}
+
+\subsection{cd}
+
+Cambia el directorio actual.
+
+\begin{lstlisting}
+cd /home
+cd ..
+\end{lstlisting}
+
+\subsection{mkdir}
+
+Crea directorios.
+
+\begin{lstlisting}
+mkdir proyectos
+mkdir -p curso/linux
+\end{lstlisting}
+
+\subsection{pwd}
+
+Muestra la ruta actual.
+
+\begin{lstlisting}
+pwd
+pwd > ruta.txt
+\end{lstlisting}
+
+% ---------------- FILES ----------------
+
+\subsection{cp}
+
+Copia archivos.
+
+\begin{lstlisting}
+cp archivo.txt copia.txt
+cp -r docs respaldo/
+\end{lstlisting}
+
+\subsection{mv}
+
+Mueve o renombra.
+
+\begin{lstlisting}
+mv archivo.txt nuevo.txt
+mv nuevo.txt /tmp
+\end{lstlisting}
+
+\subsection{rm}
+
+Elimina archivos.
+
+\begin{lstlisting}
+rm archivo.txt
+rm -r carpeta
+\end{lstlisting}
+
+\subsection{touch}
+
+Crea archivos vacíos.
+
+\begin{lstlisting}
+touch nuevo.txt
+touch informe{1..2}.txt
+\end{lstlisting}
+
+\subsection{cat}
+
+Muestra contenido.
+
+\begin{lstlisting}
+cat archivo.txt
+cat a.txt b.txt
+\end{lstlisting}
+
+% ---------------- HELP ----------------
+
+\subsection{man y help}
+
+Muestran documentación del sistema.
+
+\begin{lstlisting}
+man ls
+ls --help
+\end{lstlisting}
+
+% ============================================================
+\section{Sección II: Comandos Avanzados}
+
+\subsection{Permisos}
+
+\begin{lstlisting}
+chmod 755 script.sh
+chmod +x script.sh
+sudo chown usuario archivo.txt
+sudo chown usuario:grupo archivo.txt
+\end{lstlisting}
+
+\subsection{Filtros}
+
+\begin{lstlisting}
+grep "error" log.txt
+grep -i root /etc/passwd
+find /home -name "*.txt"
+find . -type d
+head -n 5 archivo.txt
+tail -f log.txt
+sort nombres.txt
+wc -l archivo.txt
+\end{lstlisting}
+
+\subsection{Procesos}
+
+\begin{lstlisting}
+top
+ps aux
+kill 1234
+kill -9 1234
+\end{lstlisting}
+
+% ============================================================
+\section{Sección III: Programación Shell}
+
+\subsection{Estructura}
+
+\begin{lstlisting}
+#!/bin/bash
+echo "Hola mundo"
+\end{lstlisting}
+
+\subsection{Variables y argumentos}
+
+\begin{lstlisting}
+usuario=$1
+echo "Usuario: $usuario"
+\end{lstlisting}
+
+\subsection{if}
+
+\begin{lstlisting}
+if [ -f archivo.txt ]; then
+ echo "Existe"
+else
+ echo "No existe"
+fi
+\end{lstlisting}
+
+\subsection{for}
+
+\begin{lstlisting}
+for f in *.txt; do
+ echo $f
+done
+\end{lstlisting}
+
+\subsection{while}
+
+\begin{lstlisting}
+i=1
+while [ $i -le 3 ]; do
+ echo $i
+ i=$((i+1))
+done
+\end{lstlisting}
+
+\subsection{Script Backup}
+
+\begin{lstlisting}
+#!/bin/bash
+tar -czf backup_$(date +%F).tar.gz /home
+\end{lstlisting}
+
+% ============================================================
+\section{Sección IV: Diagnóstico}
+
+\textbf{Permission denied}
+
+Identificación: aparece al ejecutar sin permisos.  
+Solución:
+
+\begin{lstlisting}
+chmod +x archivo.sh
+sudo comando
+\end{lstlisting}
+
+\textbf{Command not found}
+
+Identificación: terminal no reconoce comando.
+
+\begin{lstlisting}
+which comando
+echo $PATH
+\end{lstlisting}
+
+\textbf{No such file or directory}
+
+Ruta incorrecta.
+
+\begin{lstlisting}
+pwd
+ls
+\end{lstlisting}
+
+\textbf{Directory not empty}
+
+\begin{lstlisting}
+rm -r carpeta
+\end{lstlisting}
+
+\textbf{Syntax error}
+
+Error en estructura del script.
+
+% ============================================================
+\section{Sección V: Tuberías y Redireccionamientos}
+
+stdin (0) entrada  
+stdout (1) salida  
+stderr (2) errores  
+
+Operadores:
+
+\begin{itemize}
+\item | pipe
+\item > sobrescribe
+\item >> añade
+\item 2> errores
+\end{itemize}
+
+\subsection{Filtro combinado}
+
+\begin{lstlisting}
+ls | grep archivo
+\end{lstlisting}
+
+\subsection{Conteo y ordenamiento}
+
+\begin{lstlisting}
+cat nombres.txt | sort | uniq | wc -l
+\end{lstlisting}
+
+\subsection{Registro de errores}
+
+\begin{lstlisting}
+ls carpeta_inexistente 2> errores.log
+\end{lstlisting}
+
+% ============================================================
+\section{Anexo de Transparencia IA}
+
+\begin{longtable}{|p{3cm}|p{6cm}|p{5cm}|}
+\hline
+IA & Prompt & Parte mejorada \\
+\hline
+ChatGPT &
+generar un manual en base a las instrucciones del archivo adjunto, que contemple lo siguiente: una seccion de comandos basicos incluidos 2 a 3 ejemplos desde la terminal, luego comandos avanzados, tb con 2 a 3 ejemplos. Otra seccion con explicacion de programacion shell, con ejemplos para cada estructura de programacion, con ejemplos sencillos pero relacionados la administracion del sistema, otra seccion con una lista de errores que nos puede enviar el sistema y cual su solucion y porque ocurre, por ultimo una seccion de tuberias con ejemplos. Todo este manual generar en formato latex para poder utilizarlo ,hazlo en criterio de evaluación excelente,tomando en cuenta todas la indicaciones por favor ,solo sigue el manual tal cual como dice las indicaciones." &
+Estructura, ejemplos técnicos y correcciones del documento \\
+\hline
+\end{longtable}
+
+\end{document}
